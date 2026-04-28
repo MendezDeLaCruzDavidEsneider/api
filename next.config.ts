@@ -1,7 +1,22 @@
 import type { NextConfig } from "next";
 
+//Next recibe llamadas en /api/users y las reenvia a la API real.
+//Esto permite que el frontend corra en el puerto 3001 y la API en el 3000.
 const nextConfig: NextConfig = {
-  /* config options here */
+  async rewrites(){
+    const userApiTarget =
+      process.env.USERS_API_TARGET ?? "https://localhost:3000";
+      return[
+        {
+          source: "/api/users",
+          destination: userApiTarget,
+        },
+        {
+          source:"/api/users/:path*",
+          destination: `${userApiTarget}/:path*`,
+        },
+      ];
+  },
 };
 
 export default nextConfig;
